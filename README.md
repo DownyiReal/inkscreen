@@ -2,9 +2,12 @@
 
 A two-ink image studio for posters, album covers and web textures. Process a photo in your browser or start with one of three procedurally rendered sculptures.
 
-[Download ZIP](https://github.com/DownyiReal/inkscreen/archive/refs/heads/main.zip) · [MIT license](LICENSE) · Works offline
+[**Try Inkscreen online**](https://downyireal.github.io/DownyiReal/tools/inkscreen.html) · [Download ZIP](https://github.com/DownyiReal/inkscreen/archive/refs/heads/main.zip) · [MIT license](LICENSE) · Works offline
 
-![Inkscreen showing a lime trefoil on dark paper](preview.png)
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="demo.webp">
+  <img src="preview.png" alt="Inkscreen showing a lime trefoil on dark paper" width="100%">
+</picture>
 
 ## Make a print
 
