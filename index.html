@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkscreen • Dithering studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="dither.js"></script>
+  <script defer src="sculpture.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header>
+    <h1><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M0 32 10 4h6L6 32zm10 0L20 4h6L16 32zm10 0L30 4h6L26 32z"/></svg>Inkscreen</h1>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden>
+    <button id="open"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Import<span> image</span></button>
+    <button id="save"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export<span> PNG</span></button>
+  </header>
+  <main>
+    <section id="stage" aria-label="Image preview">
+      <div class="row">
+        <label id="select"><select id="demo" aria-label="Example sculpture">
+          <option>Trefoil</option><option>Orbit</option><option>Clover</option><option hidden id="custom">Custom image</option>
+        </select></label>
+        <button id="compare" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Compare</button>
+      </div>
+      <div id="frame" role="group" aria-label="Drag to rotate. Arrow keys rotate by ten degrees. Home resets the view.">
+        <canvas id="view" aria-label="Two-color preview"></canvas>
+        <canvas id="source" hidden aria-label="Original preview"></canvas>
+        <div id="wipe" hidden>
+          <input type="range" min="0" max="100" value="50" id="split" aria-label="Original image percentage">
+          <span aria-hidden="true">↔</span>
+        </div>
+      </div>
+      <div class="row meta"><span id="dims"></span><span id="hint">Drag to rotate</span></div>
+    </section>
+    <aside>
+      <div class="row"><h2>Adjustments</h2><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></svg>Reset</button></div>
+      <fieldset><legend>Dither method</legend>
+        <div class="methods">
+          <label><input type="radio" name="method" value="bayer" checked><canvas></canvas>Bayer</label>
+          <label><input type="radio" name="method" value="floyd"><canvas></canvas>Floyd</label>
+          <label><input type="radio" name="method" value="atkinson"><canvas></canvas>Atkinson</label>
+        </div>
+      </fieldset>
+      <div id="levels">
+        <label for="size">Pixel size<output for="size"></output><input type="range" min="1" max="14" value="4" id="size"></label>
+        <label for="brightness">Brightness<output for="brightness"></output><input type="range" min="-100" max="100" value="0" id="brightness"></label>
+        <label for="contrast">Contrast<output for="contrast"></output><input type="range" min="-100" max="100" value="8" id="contrast"></label>
+      </div>
+      <fieldset>
+        <legend>Color palette</legend>
+        <div class="colors">
+          <label for="ink">Ink<div><input type="color" id="ink" value="#d1ff44"><output for="ink"></output></div></label>
+          <button id="swap" aria-label="Swap ink and paper"><svg viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg></button>
+          <label for="paper">Paper<div><input type="color" id="paper" value="#0d0e0c"><output for="paper"></output></div></label>
+        </div>
+        <div id="presets"></div>
+      </fieldset>
+    </aside>
+  </main>
+  <div id="message" role="status"></div>
+</body>
+</html>
